@@ -6,22 +6,22 @@
 
 :root {
   /* ---- Primitives: Indigo / Violet (brand primary) ---- */
-  --indigo-50:  #eef1ff;
-  --indigo-100: #e0e4ff;
-  --indigo-200: #c6cdff;
-  --indigo-300: #a3acfd;
-  --indigo-400: #828bf8;
-  --indigo-500: #6366f1;
-  --indigo-600: #4f46e5;
-  --indigo-700: #4338ca;
-  --indigo-800: #3730a3;
-  --indigo-900: #2e2a7f;
-  --indigo-950: #1c1a4d;
+  --indigo-50:  #E8EEFC;
+  --indigo-100: #BDCFF7;
+  --indigo-200: #92B0F2;
+  --indigo-300: #6791ED;
+  --indigo-400: #3C72E7;
+  --indigo-500: #1A56DB;
+  --indigo-600: #1548B8;
+  --indigo-700: #113A95;
+  --indigo-800: #0D2D72;
+  --indigo-900: #091F50;
+  --indigo-950: #05112D;
 
   /* ---- Primitives: Violet support (accents, gradients) ---- */
-  --violet-400: #a78bfa;
-  --violet-500: #8b5cf6;
-  --violet-600: #7c3aed;
+  --violet-400: #6791ED;
+  --violet-500: #1A56DB;
+  --violet-600: #113A95;
 
   /* ---- Primitives: Neutrals (cool-warm slate) ---- */
   --slate-0:   #ffffff;
@@ -41,10 +41,10 @@
   --slate-950: #080d1a;
 
   /* ---- Primitives: Semantic ---- */
-  --green-50:  #ecfdf3;  --green-100: #d1fadf;  --green-500: #12b76a;  --green-600: #039855;  --green-700: #027a48;
-  --amber-50:  #fffaeb;  --amber-100: #fef0c7;  --amber-500: #f79009;  --amber-600: #dc6803;  --amber-700: #b54708;
-  --red-50:    #fef3f2;  --red-100:   #fee4e2;  --red-500:   #f04438;  --red-600:   #d92d20;  --red-700:   #b42318;
-  --blue-50:   #eff8ff;  --blue-100:  #d1e9ff;  --blue-500:  #2e90fa;  --blue-600:  #1570ef;  --blue-700:  #175cd3;
+  --green-50:  #D1FAE5;  --green-100: #6EE7B7;  --green-500: #059669;  --green-600: #047857;  --green-700: #065F46;
+  --amber-50:  #FEF3C7;  --amber-100: #FDE68A;  --amber-500: #D97706;  --amber-600: #B45309;  --amber-700: #78350F;
+  --red-50:    #FEE2E2;  --red-100:   #FCA5A5;  --red-500:   #DC2626;  --red-600:   #B91C1C;  --red-700:   #7F1D1D;
+  --blue-50:   #DBEAFE;  --blue-100:  #93C5FD;  --blue-500:  #2563EB;  --blue-600:  #1D4ED8;  --blue-700:  #1E3A8A;
 
   /* ============ SEMANTIC TOKENS — LIGHT THEME ============ */
 
@@ -71,8 +71,8 @@
   /* Texto */
   --text-strong:       var(--slate-900);
   --text-default:      var(--slate-700);
-  --text-muted:        var(--slate-500);
-  --text-subtle:       var(--slate-400);
+  --text-muted:        var(--slate-600);
+  --text-subtle:       var(--slate-500);
   --text-inverse:      var(--slate-0);
   --text-on-primary:   #ffffff;
 

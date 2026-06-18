@@ -21,7 +21,7 @@
 .nav-section { margin-top: var(--space-5); }
 .nav-section:first-child { margin-top: var(--space-1); }
 .nav-section .nav-title { padding: var(--space-2) var(--space-3) var(--space-2); font-size: var(--text-2xs); font-weight: var(--fw-semibold); letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-subtle); }
-.nav-link { display: flex; align-items: center; gap: var(--space-3); padding: 9px var(--space-3); margin-bottom: 2px; border-radius: var(--radius-md); font-size: var(--text-md); font-weight: var(--fw-medium); color: var(--text-muted); transition: background .12s var(--ease), color .12s var(--ease); position: relative; }
+.nav-link { display: flex; align-items: center; gap: var(--space-3); padding: 9px var(--space-3); margin-bottom: 2px; border-radius: var(--radius-md); font-size: var(--text-md); font-weight: var(--fw-medium); color: var(--text-default); transition: background .12s var(--ease), color .12s var(--ease); position: relative; }
 .nav-link .icon { color: var(--text-subtle); transition: color .12s var(--ease); }
 .nav-link:hover { background: var(--surface-hover); color: var(--text-default); }
 .nav-link:hover .icon { color: var(--text-muted); }
