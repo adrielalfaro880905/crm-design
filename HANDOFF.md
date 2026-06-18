@@ -1,4 +1,4 @@
-# Solvisse-CRM — Handoff Guide (Angular 20 · PrimeNG · Tailwind)
+# Solvisse-CRM — Handoff Guide (Angular 20 · PrimeNG · Tailwind)!
 
 This package is a **design system + reference screens** in HTML/CSS. It is
 designed to translate directly to your stack. Here is the step-by-step guide.
