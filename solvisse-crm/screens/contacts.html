@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solvisse-CRM — Contacts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/app.css">
+<script src="../scripts/theme.js"></script>
+<style>
+  @media (max-width: 760px) {
+    #selBar { flex-wrap: wrap; gap: var(--space-2); }
+    .card-footer.row.between { flex-wrap: wrap; gap: var(--space-3); }
+    .card-footer .row.gap-4 { flex-wrap: wrap; gap: var(--space-3); }
+    .pager { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" data-active="contacts"></aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="page-title">Contacts</div>
+      <div class="input-group search"><span class="ig-icon"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><input class="input input-sm" placeholder="Search contacts, companies…"></div>
+      <div class="topbar-actions">
+        <button class="icon-btn" data-theme-toggle title="Change theme"></button>
+        <button class="icon-btn" title="Notifications"><span class="badge-dot badge"></span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
+        <button class="btn btn-primary btn-sm"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>New contact</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="content-narrow">
+        <div class="page-head">
+          <div>
+            <h1 class="ph-title">Contacts</h1>
+            <p class="ph-sub">1,284 contacts · 312 companies</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary btn-sm"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export</button>
+            <button class="btn btn-secondary btn-sm"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 21h14"/></svg>Import</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <!-- Filter toolbar -->
+          <div class="card-header" style="border-bottom:1px solid var(--border-subtle)">
+            <div class="toolbar grow">
+              <div class="segmented"><button class="active">All</button><button>Clients</button><button>Leads</button><button>Inactive</button></div>
+              <div class="input-group" style="width:200px"><span class="ig-icon"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><input class="input input-sm" placeholder="Filter…"></div>
+              <button class="btn btn-secondary btn-sm"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>Filters<span class="badge badge-neutral" style="margin-left:2px">2</span></button>
+            </div>
+          </div>
+
+          <!-- Selection bar -->
+          <div class="row between" style="padding:10px var(--space-5);background:var(--primary-soft);border-bottom:1px solid var(--border-subtle)" id="selBar">
+            <span class="t-sm t-medium" style="color:var(--primary-text)">3 contacts selected</span>
+            <div class="row gap-2">
+              <button class="btn btn-soft btn-sm"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>Email</button>
+              <button class="btn btn-soft btn-sm"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Assign</button>
+              <button class="btn btn-danger-soft btn-sm"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Delete</button>
+            </div>
+          </div>
+
+          <div class="table-wrap"><table class="table">
+            <thead><tr>
+              <th style="width:40px"><label class="check"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6 9 17l-5-5"/></svg></span></label></th>
+              <th class="sortable"><span class="th-sort">Name <svg class="icon-sm" style="width:13px;height:13px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span></th>
+              <th>Company</th>
+              <th>Status</th>
+              <th>Owner</th>
+              <th class="col-num sortable"><span class="th-sort">LTV value</span></th>
+              <th>Last activity</th>
+              <th style="width:44px"></th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table></div>
+
+          <div class="card-footer row between">
+            <span class="t-sm t-muted">Showing 1–8 of 1,284</span>
+            <div class="row gap-4">
+              <div class="row gap-2 t-sm t-muted">Rows: <select class="select input-sm" style="width:72px;height:32px"><option>8</option><option>25</option><option>50</option></select></div>
+              <div class="pager"><button>‹</button><button class="active">1</button><button>2</button><button>3</button><button>…</button><button>161</button><button>›</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="../scripts/shell.js"></script>
+<script>
+  var C = [
+    {n:"Daniela Pérez", e:"daniela@northwind.co", co:"Northwind Ventures", av:"av-1", in:"DP", st:["success","Client"], who:"Marina R.", wav:"av-1", ltv:"$112,500", act:"2 h ago", sel:true},
+    {n:"Javier Lozano", e:"javier@acmecorp.com", co:"Acme Corp", av:"av-2", in:"JL", st:["primary","Lead"], who:"Julián L.", wav:"av-2", ltv:"$48,200", act:"5 h ago", sel:true},
+    {n:"Ana Kuri", e:"ana.kuri@globex.io", co:"Globex LLC", av:"av-3", in:"AK", st:["warning","At risk"], who:"Ana K.", wav:"av-3", ltv:"$26,900", act:"yesterday", sel:true},
+    {n:"Tomás Sosa", e:"tomas@umbrella.com", co:"Umbrella Inc", av:"av-4", in:"TS", st:["success","Client"], who:"Tomás S.", wav:"av-4", ltv:"$18,000", act:"2 d ago"},
+    {n:"Lucía Mendez", e:"lucia@initech.dev", co:"Initech", av:"av-5", in:"LM", st:["info","New"], who:"Marina R.", wav:"av-1", ltv:"$9,400", act:"3 d ago"},
+    {n:"Pablo Ríos", e:"pablo@hooli.com", co:"Hooli", av:"av-6", in:"PR", st:["neutral","Inactive"], who:"Julián L.", wav:"av-2", ltv:"$4,100", act:"1 wk ago"},
+    {n:"Sofía Vela", e:"sofia@piedpiper.com", co:"Pied Piper", av:"av-1", in:"SV", st:["primary","Lead"], who:"Ana K.", wav:"av-3", ltv:"$31,200", act:"1 wk ago"},
+    {n:"Mateo Aguirre", e:"mateo@vehement.io", co:"Vehement Capital", av:"av-2", in:"MA", st:["success","Client"], who:"Tomás S.", wav:"av-4", ltv:"$67,800", act:"2 wks ago"}
+  ];
+  var tb = document.getElementById("rows");
+  C.forEach(function (c) {
+    var tr = document.createElement("tr");
+    if (c.sel) tr.className = "selected";
+    var chk = c.sel ? "checked" : "";
+    tr.innerHTML =
+      '<td><label class="check"><input type="checkbox" ' + chk + '><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6 9 17l-5-5"/></svg></span></label></td>'
+      + '<td><a class="row gap-3" href="contact-detail.html"><span class="avatar avatar-sm ' + c.av + '">' + c.in + '</span><div><div class="td-strong">' + c.n + '</div><div class="t-xs t-muted">' + c.e + '</div></div></a></td>'
+      + '<td class="t-sm">' + c.co + '</td>'
+      + '<td><span class="tag tag-' + c.st[0] + '">' + (c.st[0] !== "primary" ? '<span class="dot"></span>' : '') + c.st[1] + '</span></td>'
+      + '<td><span class="row gap-2 t-sm"><span class="avatar avatar-xs ' + c.wav + '">' + c.who.split(" ").map(function(x){return x[0]}).join("") + '</span>' + c.who + '</span></td>'
+      + '<td class="col-num td-strong t-mono">' + c.ltv + '</td>'
+      + '<td class="t-sm t-muted">' + c.act + '</td>'
+      + '<td><button class="icon-btn" style="width:32px;height:32px"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></button></td>';
+    tb.appendChild(tr);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solvisse-CRM — Reports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/app.css">
+<script src="../scripts/theme.js"></script>
+<style>
+  .funnel-row { display: flex; align-items: center; gap: var(--space-4); padding: 10px 0; }
+  .funnel-row .fr-label { width: 120px; flex: none; font-size: var(--text-sm); color: var(--text-default); font-weight: var(--fw-medium); }
+  .funnel-bar { height: 34px; border-radius: var(--radius-sm); display: flex; align-items: center; padding: 0 12px; color: #fff; font-size: var(--text-sm); font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; min-width: 60px; }
+  .area-chart { position: relative; height: 240px; }
+  .lead-row { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--border-subtle); }
+  .lead-row:last-child { border-bottom: none; }
+  .lb-bar { height: 8px; border-radius: 99px; background: var(--surface-sunken); overflow: hidden; }
+  .lb-bar > div { height: 100%; border-radius: 99px; background: var(--primary); }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" data-active="reports"></aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="page-title">Reports</div>
+      <div class="topbar-actions">
+        <button class="icon-btn" data-theme-toggle title="Change theme"></button>
+        <button class="icon-btn"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
+        <button class="btn btn-secondary btn-sm"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Export PDF</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="content-narrow">
+        <div class="page-head">
+          <div>
+            <h1 class="ph-title">Sales Analytics</h1>
+            <p class="ph-sub">Team Performance · Q2 2026</p>
+          </div>
+          <div class="page-actions">
+            <select class="select input-sm" style="width:160px;height:34px"><option>This quarter</option><option>This month</option><option>Last 12 months</option></select>
+            <div class="segmented"><button class="active">Overview</button><button>By person</button></div>
+          </div>
+        </div>
+
+        <!-- KPI strip -->
+        <div class="grid grid-4">
+          <div class="card stat"><div class="stat-label">Closed revenue</div><div class="stat-value">$842k</div><div class="stat-delta delta-up" style="margin-top:8px"><svg class="icon-sm" style="width:13px;height:13px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M17 7H8M17 7v9"/></svg>+22% vs Q1</div></div>
+          <div class="card stat"><div class="stat-label">Won deals</div><div class="stat-value">126</div><div class="stat-delta delta-up" style="margin-top:8px"><svg class="icon-sm" style="width:13px;height:13px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M17 7H8M17 7v9"/></svg>+14%</div></div>
+          <div class="card stat"><div class="stat-label">Avg. sales cycle</div><div class="stat-value">28<span class="t-h3 t-muted" style="font-weight:500"> d</span></div><div class="stat-delta delta-up" style="margin-top:8px"><svg class="icon-sm" style="width:13px;height:13px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7 17 17M17 17V8M17 17H8"/></svg>−3 days</div></div>
+          <div class="card stat"><div class="stat-label">Win rate</div><div class="stat-value">34%</div><div class="stat-delta delta-down" style="margin-top:8px"><svg class="icon-sm" style="width:13px;height:13px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7 17 17M17 17V8M17 17H8"/></svg>−1.5%</div></div>
+        </div>
+
+        <!-- Trend + funnel -->
+        <div class="grid" style="grid-template-columns: 1.5fr 1fr; margin-top: var(--space-5)">
+          <div class="card">
+            <div class="card-header"><h3>Revenue vs target</h3><div class="row gap-4"><span class="row gap-2 t-xs t-muted"><span style="width:14px;height:3px;border-radius:2px;background:var(--primary)"></span>Actual</span><span class="row gap-2 t-xs t-muted"><span style="width:14px;height:3px;border-radius:2px;background:var(--text-subtle)"></span>Target</span></div></div>
+            <div class="card-body">
+              <div class="area-chart"><svg id="areaSvg" viewBox="0 0 600 240" preserveAspectRatio="none" style="width:100%;height:100%"></svg></div>
+              <div class="row between" style="margin-top:8px;padding:0 4px"><span class="t-xs t-subtle">Jan</span><span class="t-xs t-subtle">Feb</span><span class="t-xs t-subtle">Mar</span><span class="t-xs t-subtle">Apr</span><span class="t-xs t-subtle">May</span><span class="t-xs t-subtle">Jun</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Conversion funnel</h3></div>
+            <div class="card-body">
+              <div class="funnel-row"><span class="fr-label">Leads</span><div class="funnel-bar" style="width:100%;background:var(--indigo-400)">2,840</div></div>
+              <div class="funnel-row"><span class="fr-label">Qualified</span><div class="funnel-bar" style="width:74%;background:var(--indigo-500)">2,108</div></div>
+              <div class="funnel-row"><span class="fr-label">Proposal</span><div class="funnel-bar" style="width:48%;background:var(--indigo-600)">1,362</div></div>
+              <div class="funnel-row"><span class="fr-label">Negotiation</span><div class="funnel-bar" style="width:30%;background:var(--indigo-700)">850</div></div>
+              <div class="funnel-row"><span class="fr-label">Won</span><div class="funnel-bar" style="width:16%;background:var(--green-600)">454</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rankings + sources -->
+        <div class="grid" style="grid-template-columns: 1.5fr 1fr; margin-top: var(--space-5)">
+          <div class="card">
+            <div class="card-header"><h3>Team rankings</h3><button class="btn btn-ghost btn-sm">View all</button></div>
+            <div class="table-wrap"><table class="table">
+              <thead><tr><th>Rep</th><th class="col-num">Deals</th><th class="col-num">Win rate</th><th class="col-num">Revenue</th><th>Quota</th></tr></thead>
+              <tbody>
+                <tr><td><div class="row gap-3"><span class="avatar avatar-sm av-1">MR</span><span class="td-strong">Marina Rivas</span></div></td><td class="col-num t-mono">38</td><td class="col-num t-mono">42%</td><td class="col-num td-strong t-mono">$284k</td><td style="width:130px"><div class="row gap-2"><div class="progress grow"><div class="bar success" style="width:100%"></div></div><span class="t-xs t-muted t-mono">112%</span></div></td></tr>
+                <tr><td><div class="row gap-3"><span class="avatar avatar-sm av-2">JL</span><span class="td-strong">Julián López</span></div></td><td class="col-num t-mono">31</td><td class="col-num t-mono">36%</td><td class="col-num td-strong t-mono">$218k</td><td><div class="row gap-2"><div class="progress grow"><div class="bar" style="width:88%"></div></div><span class="t-xs t-muted t-mono">88%</span></div></td></tr>
+                <tr><td><div class="row gap-3"><span class="avatar avatar-sm av-3">AK</span><span class="td-strong">Ana Kuri</span></div></td><td class="col-num t-mono">27</td><td class="col-num t-mono">33%</td><td class="col-num td-strong t-mono">$176k</td><td><div class="row gap-2"><div class="progress grow"><div class="bar" style="width:71%"></div></div><span class="t-xs t-muted t-mono">71%</span></div></td></tr>
+                <tr><td><div class="row gap-3"><span class="avatar avatar-sm av-4">TS</span><span class="td-strong">Tomás Sosa</span></div></td><td class="col-num t-mono">22</td><td class="col-num t-mono">29%</td><td class="col-num td-strong t-mono">$132k</td><td><div class="row gap-2"><div class="progress grow"><div class="bar warning" style="width:58%"></div></div><span class="t-xs t-muted t-mono">58%</span></div></td></tr>
+              </tbody>
+            </table></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>Revenue by source</h3></div>
+            <div class="card-body">
+              <div class="lead-row"><span class="grow t-sm t-medium">Referrals</span><span class="t-sm t-muted t-mono" style="width:48px;text-align:right">38%</span><div class="lb-bar" style="width:90px"><div style="width:38%"></div></div></div>
+              <div class="lead-row"><span class="grow t-sm t-medium">Inbound / Web</span><span class="t-sm t-muted t-mono" style="width:48px;text-align:right">27%</span><div class="lb-bar" style="width:90px"><div style="width:27%"></div></div></div>
+              <div class="lead-row"><span class="grow t-sm t-medium">Outbound</span><span class="t-sm t-muted t-mono" style="width:48px;text-align:right">19%</span><div class="lb-bar" style="width:90px"><div style="width:19%"></div></div></div>
+              <div class="lead-row"><span class="grow t-sm t-medium">Events</span><span class="t-sm t-muted t-mono" style="width:48px;text-align:right">11%</span><div class="lb-bar" style="width:90px"><div style="width:11%"></div></div></div>
+              <div class="lead-row"><span class="grow t-sm t-medium">Partners</span><span class="t-sm t-muted t-mono" style="width:48px;text-align:right">5%</span><div class="lb-bar" style="width:90px"><div style="width:5%"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="../scripts/shell.js"></script>
+<script>
+  // Area chart SVG (actual vs target)
+  var W = 600, H = 240;
+  var real = [120, 180, 150, 230, 260, 320];
+  var goal = [150, 170, 200, 220, 250, 290];
+  var max = 360;
+  function pts(arr) {
+    return arr.map(function (v, i) { return [i / (arr.length - 1) * W, H - (v / max) * (H - 20) - 10]; });
+  }
+  function path(p) { return p.map(function (xy, i) { return (i ? "L" : "M") + xy[0].toFixed(1) + " " + xy[1].toFixed(1); }).join(" "); }
+  var rp = pts(real), gp = pts(goal);
+  var area = path(rp) + " L" + W + " " + H + " L0 " + H + " Z";
+  var svg = document.getElementById("areaSvg");
+  svg.innerHTML =
+    '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">'
+    + '<stop offset="0%" stop-color="var(--primary)" stop-opacity="0.28"/>'
+    + '<stop offset="100%" stop-color="var(--primary)" stop-opacity="0"/></linearGradient></defs>'
+    + '<path d="' + area + '" fill="url(#g)"/>'
+    + '<path d="' + path(gp) + '" fill="none" stroke="var(--text-subtle)" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>'
+    + '<path d="' + path(rp) + '" fill="none" stroke="var(--primary)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>'
+    + rp.map(function (xy) { return '<circle cx="' + xy[0].toFixed(1) + '" cy="' + xy[1].toFixed(1) + '" r="3.5" fill="var(--surface-card)" stroke="var(--primary)" stroke-width="2"/>'; }).join("");
+</script>
+</body>
+</html>

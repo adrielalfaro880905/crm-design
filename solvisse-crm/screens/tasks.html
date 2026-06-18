@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solvisse-CRM — Tasks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/tokens.css">
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" href="../styles/components.css">
+<link rel="stylesheet" href="../styles/app.css">
+<script src="../scripts/theme.js"></script>
+<style>
+  .task-grp { margin-bottom: var(--space-6); }
+  .task-grp .grp-head { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-3); }
+  .task-grp .grp-head .gh-title { font-size: var(--text-sm); font-weight: var(--fw-semibold); color: var(--text-strong); }
+  .task { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--surface-card); border: 1px solid var(--border-default); border-radius: var(--radius-md); transition: border-color .15s, box-shadow .15s; }
+  .task + .task { margin-top: 8px; }
+  .task:hover { border-color: var(--border-strong); box-shadow: var(--shadow-xs); }
+  .task.done .tk-title { text-decoration: line-through; color: var(--text-subtle); }
+  .task .tk-title { font-size: var(--text-md); font-weight: var(--fw-medium); color: var(--text-strong); }
+  .task .tk-meta { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-xs); color: var(--text-muted); margin-top: 2px; }
+  .prio-bar { width: 3px; align-self: stretch; border-radius: 99px; flex: none; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" data-active="tasks"></aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="page-title">Tasks</div>
+      <div class="input-group search"><span class="ig-icon"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><input class="input input-sm" placeholder="Search tasks…"></div>
+      <div class="topbar-actions">
+        <button class="icon-btn" data-theme-toggle title="Change theme"></button>
+        <button class="icon-btn"><span class="badge-dot badge"></span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
+        <button class="btn btn-primary btn-sm"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>New task</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="content-narrow" style="max-width:920px">
+        <div class="page-head">
+          <div>
+            <h1 class="ph-title">My tasks</h1>
+            <p class="ph-sub">5 pending · 2 overdue</p>
+          </div>
+          <div class="page-actions">
+            <div class="segmented"><button class="active">Mine</button><button>Team</button><button>All</button></div>
+            <select class="select input-sm" style="width:150px;height:34px"><option>By due date</option><option>By priority</option></select>
+          </div>
+        </div>
+
+        <!-- Overdue -->
+        <div class="task-grp">
+          <div class="grp-head"><span class="gh-title" style="color:var(--danger-text)">Overdue</span><span class="badge badge-danger">2</span></div>
+          <div class="task">
+            <span class="prio-bar" style="background:var(--danger)"></span>
+            <label class="check"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+            <div class="grow"><div class="tk-title">Send signed contract to Acme Corp</div><div class="tk-meta"><span class="row gap-1" style="color:var(--danger-text)"><svg class="icon-sm" style="width:13px;height:13px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Overdue yesterday</span><span>·</span><span class="row gap-1"><svg class="icon-sm" style="width:13px;height:13px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.6a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/></svg>Acme Corp</span></div></div>
+            <span class="tag tag-danger">High</span>
+            <span class="avatar avatar-xs av-2">JL</span>
+          </div>
+          <div class="task">
+            <span class="prio-bar" style="background:var(--warning)"></span>
+            <label class="check"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+            <div class="grow"><div class="tk-title">Call Globex for follow-up</div><div class="tk-meta"><span class="row gap-1" style="color:var(--danger-text)"><svg class="icon-sm" style="width:13px;height:13px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Overdue 2 d ago</span><span>·</span><span>Globex LLC</span></div></div>
+            <span class="tag tag-warning">Medium</span>
+            <span class="avatar avatar-xs av-3">AK</span>
+          </div>
+        </div>
+
+        <!-- Today -->
+        <div class="task-grp">
+          <div class="grp-head"><span class="gh-title">Today</span><span class="badge badge-neutral">3</span></div>
+          <div class="task">
+            <span class="prio-bar" style="background:var(--danger)"></span>
+            <label class="check"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+            <div class="grow"><div class="tk-title">Prepare proposal for Pied Piper</div><div class="tk-meta"><span class="row gap-1"><svg class="icon-sm" style="width:13px;height:13px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>14:00</span><span>·</span><span>Pied Piper</span></div></div>
+            <span class="tag tag-danger">High</span>
+            <span class="avatar avatar-xs av-1">MR</span>
+          </div>
+          <div class="task">
+            <span class="prio-bar" style="background:var(--info)"></span>
+            <label class="check"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+            <div class="grow"><div class="tk-title">Review Northwind emails</div><div class="tk-meta"><span class="row gap-1"><svg class="icon-sm" style="width:13px;height:13px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>16:30</span></div></div>
+            <span class="tag tag-info">Low</span>
+            <span class="avatar avatar-xs av-1">MR</span>
+          </div>
+          <div class="task done">
+            <span class="prio-bar" style="background:var(--border-strong)"></span>
+            <label class="check"><input type="checkbox" checked><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+            <div class="grow"><div class="tk-title">Update Umbrella stage in CRM</div><div class="tk-meta"><span>Completed · 11:20</span></div></div>
+            <span class="tag tag-success">Done</span>
+            <span class="avatar avatar-xs av-4">TS</span>
+          </div>
+        </div>
+
+        <!-- Upcoming -->
+        <div class="task-grp">
+          <div class="grp-head"><span class="gh-title">This week</span><span class="badge badge-neutral">2</span></div>
+          <div class="task">
+            <span class="prio-bar" style="background:var(--warning)"></span>
+            <label class="check"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+            <div class="grow"><div class="tk-title">Schedule implementation kickoff · Acme</div><div class="tk-meta"><span>Thu Jun 15</span><span>·</span><span>Acme Corp</span></div></div>
+            <span class="tag tag-warning">Medium</span>
+            <span class="avatar avatar-xs av-2">JL</span>
+          </div>
+          <div class="task">
+            <span class="prio-bar" style="background:var(--info)"></span>
+            <label class="check"><input type="checkbox"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6 9 17l-5-5"/></svg></span></label>
+            <div class="grow"><div class="tk-title">Send onboarding materials</div><div class="tk-meta"><span>Fri Jun 16</span><span>·</span><span>Vehement Capital</span></div></div>
+            <span class="tag tag-info">Low</span>
+            <span class="avatar avatar-xs av-4">TS</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="../scripts/shell.js"></script>
+</body>
+</html>

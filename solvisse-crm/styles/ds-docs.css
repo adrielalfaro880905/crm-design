@@ -1,0 +1,75 @@
+/* ============================================================
+   SOLVISSE-CRM — Design System docs (index.html only)
+   ============================================================ */
+.ds { display: flex; min-height: 100vh; }
+
+/* Documentation sidebar */
+.ds-nav { width: 260px; flex: none; position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--chrome-bg); border-right: 1px solid var(--chrome-border); padding-bottom: var(--space-8); }
+.ds-nav .ds-brand { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-5) var(--space-5) var(--space-4); }
+.ds-nav .ds-brand .logo { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-md); background: var(--brand-gradient); color: #fff; box-shadow: var(--shadow-sm); }
+.ds-nav .ds-brand .logo svg { width: 21px; height: 21px; }
+.ds-nav .ds-brand .name { font-size: var(--text-lg); font-weight: var(--fw-bold); letter-spacing: -0.02em; color: var(--text-strong); }
+.ds-nav .ds-brand .name .sub { display: block; font-size: 10px; font-weight: var(--fw-semibold); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-subtle); margin-top: -2px; }
+.ds-nav nav { padding: 0 var(--space-3); }
+.ds-nav .grp { margin-top: var(--space-5); }
+.ds-nav .grp-t { padding: var(--space-2) var(--space-3); font-size: var(--text-2xs); font-weight: var(--fw-semibold); letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-subtle); }
+.ds-nav a.lnk { display: flex; align-items: center; gap: 10px; padding: 8px var(--space-3); border-radius: var(--radius-md); font-size: var(--text-md); font-weight: var(--fw-medium); color: var(--text-muted); }
+.ds-nav a.lnk:hover { background: var(--surface-hover); color: var(--text-default); }
+.ds-nav a.lnk.active { background: var(--primary-soft); color: var(--primary-text); font-weight: var(--fw-semibold); }
+
+/* Main docs */
+.ds-main { flex: 1 1 auto; min-width: 0; }
+.ds-top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: var(--space-4); height: var(--topbar-h); padding: 0 var(--space-8); background: color-mix(in srgb, var(--surface-page) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-subtle); }
+.ds-content { max-width: 1180px; margin: 0 auto; padding: var(--space-10) var(--space-8) var(--space-20); }
+
+.ds-section { scroll-margin-top: 80px; padding-top: var(--space-10); }
+.ds-section:first-child { padding-top: 0; }
+.ds-section > .sec-head { margin-bottom: var(--space-6); }
+.ds-section .sec-head .eyebrow { font-size: var(--text-xs); font-weight: var(--fw-semibold); letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary-text); }
+.ds-section .sec-head h2 { font-size: var(--text-3xl); font-weight: var(--fw-bold); letter-spacing: -0.025em; margin-top: 6px; }
+.ds-section .sec-head p { font-size: var(--text-base); color: var(--text-muted); margin-top: 8px; max-width: 64ch; }
+
+.sub-h { font-size: var(--text-xs); font-weight: var(--fw-semibold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin: var(--space-8) 0 var(--space-4); }
+
+/* Showcase tile */
+.demo { background: var(--surface-card); border: 1px solid var(--border-default); border-radius: var(--radius-lg); padding: var(--space-6); }
+.demo + .demo { margin-top: var(--space-4); }
+.demo-row { display: flex; align-items: center; gap: var(--space-4); flex-wrap: wrap; }
+.demo-grid { display: grid; gap: var(--space-4); }
+.spec { font-size: var(--text-xs); color: var(--text-subtle); margin-top: var(--space-3); font-family: var(--font-mono); }
+
+/* Color swatches */
+.ramp { display: grid; grid-template-columns: repeat(11, 1fr); border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-default); }
+.ramp .sw { aspect-ratio: 1 / 1.3; display: flex; align-items: flex-end; padding: 6px; font-size: 10px; font-weight: 600; }
+@media (max-width: 900px) { .ramp { grid-template-columns: repeat(6, 1fr); } }
+.token-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-3); }
+.token { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); border: 1px solid var(--border-default); border-radius: var(--radius-md); background: var(--surface-card); }
+.token .chip-c { width: 34px; height: 34px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); flex: none; }
+.token .tk-name { font-size: var(--text-sm); font-weight: var(--fw-semibold); color: var(--text-strong); }
+.token .tk-val { font-size: var(--text-xs); color: var(--text-muted); font-family: var(--font-mono); }
+
+/* type specimen */
+.type-row { display: flex; align-items: baseline; gap: var(--space-5); padding: var(--space-4) 0; border-bottom: 1px solid var(--border-subtle); }
+.type-row .tr-meta { width: 150px; flex: none; font-size: var(--text-xs); color: var(--text-muted); font-family: var(--font-mono); }
+
+/* Screens grid */
+.screen-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); }
+@media (max-width: 1000px) { .screen-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .screen-grid { grid-template-columns: 1fr; } }
+.screen-card { display: block; background: var(--surface-card); border: 1px solid var(--border-default); border-radius: var(--radius-lg); overflow: hidden; transition: box-shadow .15s var(--ease), border-color .15s var(--ease), transform .15s var(--ease); }
+.screen-card:hover { box-shadow: var(--shadow-lg); border-color: var(--border-strong); transform: translateY(-2px); }
+.screen-card .thumb { aspect-ratio: 16 / 10; background: var(--surface-sunken); border-bottom: 1px solid var(--border-subtle); position: relative; overflow: hidden; }
+.screen-card .sc-meta { padding: var(--space-4); }
+.screen-card .sc-meta .sc-t { font-size: var(--text-md); font-weight: var(--fw-semibold); color: var(--text-strong); }
+.screen-card .sc-meta .sc-d { font-size: var(--text-sm); color: var(--text-muted); margin-top: 2px; }
+
+/* mini thumbnail building blocks */
+.mini { position: absolute; inset: 0; padding: 10px; display: flex; gap: 6px; }
+.mini .m-side { width: 22%; background: var(--chrome-bg); border: 1px solid var(--border-subtle); border-radius: 6px; }
+.mini .m-body { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.mini .m-bar { height: 16px; background: var(--chrome-bg); border: 1px solid var(--border-subtle); border-radius: 5px; }
+.mini .m-card { background: var(--surface-card); border: 1px solid var(--border-subtle); border-radius: 6px; flex: 1; }
+.mini .m-row { display: flex; gap: 6px; }
+.mini .m-accent { background: var(--brand-gradient); }
+
+@media (max-width: 860px) { .ds-nav { display: none; } }
